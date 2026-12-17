@@ -1,114 +1,213 @@
 
-t-weight:bold;cursor:pointer;text-decoration:none}
-.section{padding:30px 5%}
-.section h2{margin-bottom:20px;font-size:22px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.category{background:white;padding:20px 8px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #0000000b;cursor:pointer}
-.category span{font-size:27px;display:block;margin-bottom:8px}
-.category p{font-size:13px;font-weight:bold}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #0000000b}
-.product img{width:100%;height:145px;object-fit:cover;background:#e8edf5}
-.product-info{padding:12px}
-.product h3{font-size:15px;margin-bottom:8px}
-.price{color:#f07816;font-weight:bold;margin-bottom:8px}
-.product small{color:#718096}
-.sell{background:#e7eef9;text-align:center;padding:35px 15px;margin-top:15px}
-.sell h2{margin-bottom:10px}
-footer{background:#123b73;color:white;text-align:center;padding:25px;font-size:13px}
-@media(min-width:700px){
-.categories{grid-template-columns:repeat(6,1fr)}
-.products{grid-template-columns:repeat(4,1fr)}
-.hero h1{font-size:42px}
-}
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USED MARKET TZ</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f6f8;color:#222}
+header{background:#102a43;color:white;padding:22px 6%}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;color:#f5a623}
+nav a{color:white;text-decoration:none;margin-left:15px}
+.hero{background:#173f5f;color:white;text-align:center;padding:65px 15px}
+.hero h1{font-size:36px;margin-bottom:15px}
+.hero p{margin-bottom:20px}
+.search{padding:13px;width:90%;max-width:450px;border:0;border-radius:8px}
+.container{padding:35px 6%}
+.container h2{margin-bottom:20px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.categories button{padding:10px 18px;border:0;border-radius:6px;background:#173f5f;color:white;cursor:pointer}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px #0001}
+.product img{width:100%;height:180px;object-fit:cover;background:#ddd}
+.details{padding:15px}
+.details h3{margin-bottom:10px}
+.price{color:#16834a;font-weight:bold;font-size:19px;margin:12px 0}
+.product button{width:100%;padding:11px;border:0;border-radius:6px;background:#f5a623;color:#172b3b;font-weight:bold;cursor:pointer}
+.product button:hover{background:#e69a19}
+.cart{background:white;padding:20px;border-radius:10px;margin-top:30px}
+.cart button{padding:12px;background:#16834a;color:white;border:0;border-radius:6px;cursor:pointer;margin-top:10px}
+footer{background:#102a43;color:white;text-align:center;padding:25px;margin-top:40px}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">USED MARKET <span>TZ</span></div>
 <nav>
-<a href="#">Nyumbani</a>
-<a href="#categories">Bidhaa</a>
-<a href="#sell">Uza bidhaa</a>
+<div class="logo">USED MARKET TZ</div>
+<div>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
+</div>
 </nav>
 </header>
 
-<section class="hero">
-<h1>Nunua na Uza Bidhaa Used Tanzania</h1>
-<p>Bidhaa bora, bei nafuu na wauzaji kutoka sehemu mbalimbali za Tanzania.</p>
-<div class="search">
-<input id="searchInput" type="search" placeholder="Unatafuta bidhaa gani?">
-<button onclick="searchProducts()">Tafuta</button>
-</div>
+<section class="hero" id="home">
+<h1>Karibu USED MARKET TZ</h1>
+<p>Nunua na uza bidhaa zilizotumika kwa bei nafuu Tanzania.</p>
+<input class="search" id="search" type="text"
+placeholder="Tafuta simu, laptop, accessories..."
+oninput="searchProducts()">
 </section>
 
-<section class="section" id="categories">
-<h2>Makundi ya bidhaa</h2>
+<section class="container" id="products">
+<h2>Bidhaa Zetu</h2>
+
 <div class="categories">
-<div class="category" onclick="filterProducts('Simu')"><span>📱</span><p>Simu</p></div>
-<div class="category" onclick="filterProducts('Magari')"><span>🚗</span><p>Magari</p></div>
-<div class="category" onclick="filterProducts('Elektroniki')"><span>💻</span><p>Elektroniki</p></div>
-<div class="category" onclick="filterProducts('Samani')"><span>🛋️</span><p>Samani</p></div>
-<div class="category" onclick="filterProducts('Nguo')"><span>👕</span><p>Nguo na Viatu</p></div>
-<div class="category" onclick="filterProducts('Vingine')"><span>📦</span><p>Vingine</p></div>
+<button onclick="filterProducts('All')">Zote</button>
+<button onclick="filterProducts('Phones')">Simu</button>
+<button onclick="filterProducts('Laptops')">Laptop</button>
+<button onclick="filterProducts('Electronics')">Electronics</button>
+</div>
+
+<div class="products" id="productList"></div>
+
+<div class="cart">
+<h2>🛒 Shopping Cart (<span id="cartCount">0</span>)</h2>
+<div id="cartItems">Bado hujaongeza bidhaa.</div>
+<h3 id="total">Jumla: TSh 0</h3>
+<button onclick="checkout()">Agiza kupitia WhatsApp</button>
 </div>
 </section>
 
-<section class="section">
-<h2 id="productHeading">Bidhaa zinazotangazwa</h2>
-<div class="products" id="products">
-<div class="product" data-category="Simu">
-<img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500" alt="Simu">
-<div class="product-info"><h3>Smartphone Used</h3><p class="price">TSh 350,000</p><small>Dar es Salaam</small></div>
-</div>
-<div class="product" data-category="Elektroniki">
-<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500" alt="Laptop">
-<div class="product-info"><h3>Laptop Used</h3><p class="price">TSh 550,000</p><small>Arusha</small></div>
-</div>
-<div class="product" data-category="Samani">
-<img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500" alt="Sofa">
-<div class="product-info"><h3>Sofa ya kisasa</h3><p class="price">TSh 280,000</p><small>Dodoma</small></div>
-</div>
-<div class="product" data-category="Nguo">
-<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Viatu">
-<div class="product-info"><h3>Viatu Used</h3><p class="price">TSh 45,000</p><small>Mwanza</small></div>
-</div>
-</div>
-<p id="noResults" style="display:none;margin-top:20px">Hakuna bidhaa zilizopatikana.</p>
-</section>
-
-<section class="sell" id="sell">
-<h2>Una bidhaa unayotaka kuuza?</h2>
-<p>USED MARKET TZ ni sehemu yako ya kutangaza bidhaa zako.</p>
-<br>
-<button onclick="alert('Mfumo wa usajili wa wauzaji utaongezwa katika hatua inayofuata.')">Anza Kuuza</button>
+<section class="container" id="contact">
+<h2>Wasiliana Nasi</h2>
+<p>USED MARKET TZ - Soko lako la bidhaa used Tanzania.</p>
+<p>WhatsApp: Weka namba yako hapa.</p>
 </section>
 
 <footer>
-<h3>USED MARKET TZ</h3>
-<p>Soko la bidhaa zilizotumika Tanzania.</p>
-<p style="margin-top:12px">© 2026 USED MARKET TZ. Haki zote zimehifadhiwa.</p>
+<p>© 2026 USED MARKET TZ. All Rights Reserved.</p>
 </footer>
 
 <script>
-function searchProducts(){
-const q=document.getElementById('searchInput').value.toLowerCase();
-filterList(p=>p.innerText.toLowerCase().includes(q));
+const products = [
+{
+name:"Samsung Galaxy S22 Ultra",
+category:"Phones",
+price:650000,
+image:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500"
+},
+{
+name:"iPhone 13 Pro",
+category:"Phones",
+price:750000,
+image:"https://images.unsplash.com/photo-1632633173522-2c0c6c5f1f8a?w=500"
+},
+{
+name:"Google Pixel 9",
+category:"Phones",
+price:700000,
+image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"
+},
+{
+name:"HP Laptop",
+category:"Laptops",
+price:450000,
+image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"
+},
+{
+name:"Dell Laptop",
+category:"Laptops",
+price:550000,
+image:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500"
+},
+{
+name:"Headphones",
+category:"Electronics",
+price:45000,
+image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
 }
+];
+
+let cart=[];
+
+function displayProducts(items){
+document.getElementById("productList").innerHTML=items.map((p)=>{
+let index=products.indexOf(p);
+return `
+<div class="product">
+<img src="${p.image}" alt="${p.name}">
+<div class="details">
+<h3>${p.name}</h3>
+<p>${p.category}</p>
+<div class="price">TSh ${p.price.toLocaleString("en-US")}</div>
+<button onclick="addToCart(${index})">Add to Cart</button>
+</div>
+</div>`;
+}).join("");
+}
+
+function addToCart(index){
+cart.push(products[index]);
+updateCart();
+}
+
+function updateCart(){
+document.getElementById("cartCount").innerText=cart.length;
+
+document.getElementById("cartItems").innerHTML=
+cart.length===0?"Bado hujaongeza bidhaa.":
+cart.map((p,i)=>`
+<p>${p.name} - TSh ${p.price.toLocaleString("en-US")}
+<button onclick="removeItem(${i})">Remove</button></p>
+`).join("");
+
+let total=cart.reduce((sum,p)=>sum+p.price,0);
+document.getElementById("total").innerText=
+"Jumla: TSh "+total.toLocaleString("en-US");
+}
+
+function removeItem(index){
+cart.splice(index,1);
+updateCart();
+}
+
 function filterProducts(category){
-document.getElementById('productHeading').innerText='Bidhaa: '+category;
-filterList(p=>p.dataset.category===category);
+if(category==="All"){
+displayProducts(products);
+}else{
+displayProducts(products.filter(p=>p.category===category));
 }
-function filterList(test){
-let count=0;
-document.querySelectorAll('.product').forEach(p=>{
-const show=test(p);
-p.style.display=show?'block':'none';
-if(show)count++;
+}
+
+function searchProducts(){
+let query=document.getElementById("search").value.toLowerCase();
+displayProducts(products.filter(p=>
+p.name.toLowerCase().includes(query) ||
+p.category.toLowerCase().includes(query)
+));
+}
+
+function checkout(){
+if(cart.length===0){
+alert("Tafadhali ongeza bidhaa kwanza.");
+return;
+}
+
+let message="Habari USED MARKET TZ, nataka kuagiza:\n";
+cart.forEach(p=>{
+message+=p.name+" - TSh "+p.price.toLocaleString("en-US")+"\n";
 });
-document.getElementById('noResults').style.display=count?'none':'block';
+
+let total=cart.reduce((sum,p)=>sum+p.price,0);
+message+="Jumla: TSh "+total.toLocaleString("en-US");
+
+// BADILISHA HII WEKA NAMBA YAKO YA WHATSAPP
+let phone="255XXXXXXXXX";
+
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
 }
+
+displayProducts(products);
 </script>
+
 </body>
 </html>
